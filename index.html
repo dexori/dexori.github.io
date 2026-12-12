@@ -3,152 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#171c1a">
-  <meta name="description" content="Dexuan Zheng’s robotics portfolio. Real2Sim, robot manipulation, and embedded control for wheel-legged robots.">
-  <meta property="og:title" content="Dexuan Zheng | Robotics">
-  <meta property="og:description" content="Real2Sim, robot manipulation, and embedded control.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Dexuan Zheng’s robotics research and open-source work in Real2Sim, manipulation, and embedded control.">
+  <meta property="og:title" content="Dexuan Zheng | Robotics, Real2Sim &amp; Control">
+  <meta property="og:description" content="Research, publications, and open-source robotics projects by Dexuan Zheng.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dexori.github.io/">
   <meta property="og:image" content="https://dexori.github.io/assets/wheelleg-000.jpg">
-  <meta property="og:image:alt" content="T-DT wheel-legged hero robot in the workshop">
+  <meta property="og:image:alt" content="T-DT’s wheel-legged robot with its legs extended">
   <link rel="canonical" href="https://dexori.github.io/">
-  <title>Dexuan Zheng | Robotics</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171c1a'/%3E%3Ctext x='10' y='44' font-family='Georgia,serif' font-size='32' fill='%23f5f1e8'%3Edz%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=8">
-  <script src="script.js?v=4" defer></script>
+  <title>Dexuan Zheng | Robotics, Real2Sim &amp; Control</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%2325409b'/%3E%3Ctext x='11' y='41' font-family='sans-serif' font-size='27' font-weight='700' fill='white'%3EDZ%3C/text%3E%3C/svg%3E">
+  <script src="script.js?v=5"></script>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="site-name" href="#about">Dexuan Zheng</a>
+    <div class="shell header-inner">
+      <a class="wordmark" href="#about">Dexuan Zheng</a>
       <nav aria-label="Main navigation">
-        <a href="#projects">Work</a>
+        <a href="#interests">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
         <a href="#awards">Honors</a>
-        <a href="#experience">Background</a>
-        <a class="external" href="https://github.com/dexori">GitHub</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <button class="theme-toggle" type="button" hidden>
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span class="theme-label"></span>
+      </button>
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
-    <section class="opening" id="about" aria-labelledby="name">
-      <div class="wrap">
-        <div class="hero">
-          <div class="hero-copy">
-            <h1 id="name">Dexuan<br>Zheng</h1>
-            <p class="hero-role">Robotics &amp; Real2Sim</p>
-            <p class="hero-intro">I work on robot manipulation, sim-to-real evaluation, and embedded control for wheel-legged robots.</p>
-            <a class="hero-action" href="#projects">Explore selected work</a>
-          </div>
-          <picture class="hero-photo">
-            <img src="assets/wheelleg-000.jpg" width="398" height="299" alt="T-DT’s wheel-legged hero robot standing in the workshop" fetchpriority="high">
-          </picture>
-          <a class="hero-honor" href="#awards">
-            <span class="hero-award-title">DJI RoboMaster AWARD 2026</span>
-            <span>Individual technical award · Control</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap section" id="projects" aria-labelledby="work-heading">
-      <h2 id="work-heading">Selected work</h2>
-
-      <article class="study study-feature" id="real2sim" aria-labelledby="real2sim-heading">
-        <div class="study-copy">
-          <h3 id="real2sim-heading" translate="no">Real2Sim Debug</h3>
-          <p>When a grasp works in simulation and fails on the robot, I compare the two runs to find where they first diverge. Real2Sim Debug packages that workflow as a Codex skill and seven standalone Python checks.</p>
-          <p>It covers scene alignment, demonstration quality, and matched VLA evaluations. The grasp example shows how using the height from the confirmation frame can reverse a quality decision.</p>
-          <div class="links">
-            <a class="external" href="https://github.com/dexori/real2sim-skill">Code &amp; examples</a>
-            <a href="https://github.com/dexori/real2sim-skill/releases/latest/download/real2sim-debug.zip">Download the skill</a>
-          </div>
-        </div>
-        <figure class="study-figure">
-          <img src="assets/grasp-timing.webp" width="960" height="580" alt="Synthetic grasp trace. The sustained close request starts at frame 3 at 32 mm, above the 25 mm limit. At confirmation in frame 5, the pad is at 16 mm." loading="lazy" decoding="async">
-        </figure>
-      </article>
-
-      <article class="study study-wheel" id="wheel-legged" aria-labelledby="wheel-heading">
-        <figure class="robot-gallery">
-          <img src="assets/wheelleg-001.jpg" width="398" height="299" alt="Side view of the wheel-legged hero robot with its legs extended" loading="lazy" decoding="async">
-          <img src="assets/wheelleg-002.jpg" width="398" height="299" alt="The wheel-legged hero robot with its chassis lowered" loading="lazy" decoding="async">
-        </figure>
-        <div class="study-copy">
-          <h3 id="wheel-heading">Embedded MPC for wheel-legged robots</h3>
-          <p>I developed balance controllers and leg-length-dependent dynamics models for T-DT’s robots. An ADMM solver runs on the STM32H7 in the 2026 serial-leg hero robot. I released the MPC and collision-detection modules as <span translate="no">TinyMPC_WheelLeg</span>.</p>
-          <dl class="specs">
-            <div><dt>Solve time at 550 MHz</dt><dd>≤ 4 ms</dd></div>
-            <div><dt>Prediction horizon</dt><dd>8 steps</dd></div>
-          </dl>
-          <div class="links">
-            <a class="external" href="https://github.com/dexori/TinyMPC_WheelLeg">Code</a>
-            <a href="assets/tinympc-wheelleg-report.pdf">Technical report (PDF, Chinese)</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="study study-text" id="manipulation" aria-labelledby="manipulation-heading">
-        <h3 id="manipulation-heading">Closed-loop manipulation on Unitree G1</h3>
-        <div class="study-copy">
-          <p>I combined Qwen2.5-VL for task grounding, Contact-GraspNet for grasp proposals, and G1Pilot for arm control. A PhyAgent supervisor checks execution telemetry and post-action observations to decide when to re-observe or replan after a failed grasp.</p>
-          <div class="links">
-            <a href="assets/cap-dynamic-embodied-tasks.pdf">Code-as-policy presentation (PDF)</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="honors section" id="awards" aria-labelledby="awards-heading">
-      <div class="wrap">
-        <h2 id="awards-heading">Honors</h2>
-        <div class="honors-grid">
-          <article class="individual-award">
-            <h3>DJI RoboMaster<br>AWARD 2026</h3>
-            <p>Individual technical award · Control</p>
-            <a class="external" href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1959" hreflang="zh-CN">Official recipient notice<span class="sr-only"> (Chinese)</span></a>
-          </article>
-          <div class="team-results">
-            <h3>T-DT RoboMaster team results</h3>
-            <ul role="list">
-              <li><time datetime="2026">2026</time><span>National champion and Northern Regional champion</span></li>
-              <li><time datetime="2025">2025</time><span>Fourth nationally and Regional First Prize</span></li>
-              <li><time datetime="2024">2024</time><span>Third nationally and Regional First Prize</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap academic">
-      <section class="section" id="publications" aria-labelledby="publications-heading">
-        <h2 id="publications-heading">Publications</h2>
-        <h3>Innovative Development of a Circleg Robot with Multi-Modal Locomotion and Autonomous Fall Recovery</h3>
-        <p class="publication-venue"><cite>IEEE Robotics and Automation Letters</cite></p>
+  <main id="main" class="shell" tabindex="-1">
+    <div class="opening">
+      <section class="intro" id="about" aria-labelledby="name">
+        <h1 id="name">Dexuan Zheng</h1>
+        <p class="fields">Robotics <span aria-hidden="true">/</span> Real2Sim <span aria-hidden="true">/</span> Robot control</p>
+        <p class="intro-summary">I’m an undergraduate in Industrial Intelligence at Northeastern University, China. I work on robot manipulation, compare policies across real and simulated runs, and develop embedded control for wheel-legged robots.</p>
+        <nav class="links intro-links" aria-label="Academic and social links">
+          <a class="primary" href="https://github.com/dexori">GitHub</a>
+          <a href="#publications">Publications</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="intro-award" href="#awards">2026 DJI RoboMaster AWARD · Control</a>
       </section>
 
-      <section class="section" id="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Background</h2>
-        <dl class="background">
-          <div><dt>Northeastern University, China</dt><dd>Undergraduate in Industrial Intelligence</dd></div>
-          <div><dt>T-DT RoboMaster</dt><dd>Embedded software, robot control, and systems integration</dd></div>
-          <div><dt>Tianjin University</dt><dd>Prospective master’s student in Software Engineering, September 2027</dd></div>
+      <section class="featured" id="featured" aria-labelledby="featured-heading">
+        <div class="feature-heading">
+          <h2 id="featured-heading">Wheel-legged robot control</h2>
+          <a href="#wheel-legged">Project details</a>
+        </div>
+        <figure class="feature-figure">
+          <div class="feature-photos">
+            <div class="photo">
+              <img src="assets/wheelleg-000.jpg" width="398" height="299" alt="Front view of T-DT’s wheel-legged robot standing with its legs extended" fetchpriority="high">
+              <span>Extended</span>
+            </div>
+            <div class="photo">
+              <img src="assets/wheelleg-002.jpg" width="398" height="299" alt="Front view of the same robot with its body lowered" decoding="async">
+              <span>Lowered</span>
+            </div>
+          </div>
+          <figcaption>T-DT’s 2026 serial-leg hero robot in the workshop.</figcaption>
+        </figure>
+        <dl class="readout">
+          <div><dt>Solve time at 550&nbsp;MHz</dt><dd>≤&nbsp;4&nbsp;ms</dd></div>
+          <div><dt>Prediction horizon</dt><dd>8 steps</dd></div>
         </dl>
       </section>
-
-      <section class="section research" id="interests" aria-labelledby="interests-heading">
-        <h2 id="interests-heading">Research interests</h2>
-        <p>I’m interested in how learned policies and feedback controllers can work together to make robot manipulation more reliable on real hardware.</p>
-      </section>
     </div>
+
+    <section class="section section-split" id="interests" aria-labelledby="interests-heading">
+      <h2 id="interests-heading">Research interests</h2>
+      <dl class="research-list">
+        <div>
+          <dt>Real2Sim and evaluation</dt>
+          <dd>Compare sensing, contact, and action timing across matched real and simulated runs.</dd>
+        </div>
+        <div>
+          <dt>Robot manipulation</dt>
+          <dd>Study demonstration quality, vision–language–action policies, and feedback during execution.</dd>
+        </div>
+        <div>
+          <dt>Model-based control</dt>
+          <dd>Develop dynamics models and feedback controllers for embedded robot hardware.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Selected projects</h2>
+      <div class="project-list">
+        <article class="project" id="real2sim" aria-labelledby="real2sim-heading">
+          <div class="project-visual plot-visual">
+            <picture>
+              <source srcset="assets/grasp-timing-blue-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="assets/grasp-timing-blue-light.webp" width="800" height="460" alt="Synthetic grasp trace. A sustained close request starts at frame 3 at 32 mm, above the 25 mm limit. At confirmation in frame 5 the pad is at 16 mm." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="project-text">
+            <h3 id="real2sim-heading" translate="no">Real2Sim Debug</h3>
+            <p>I built a Codex skill and seven standalone Python checks to locate the first measurable divergence between real and simulated runs. They cover scene alignment, replay timing, demonstration quality, and matched VLA evaluation.</p>
+            <p>The synthetic trace illustrates a grasp quality check. Reading the pad height at confirmation gives a different result from measuring it at the start of the sustained close request.</p>
+            <div class="links">
+              <a href="https://github.com/dexori/real2sim-skill">Code &amp; examples</a>
+              <a href="https://github.com/dexori/real2sim-skill/releases/latest/download/real2sim-debug.zip">Download the skill</a>
+              <a class="plot-link" href="assets/grasp-timing-blue-light.webp">Full-size plot</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="wheel-legged" aria-labelledby="wheel-heading">
+          <div class="project-visual hardware-visual">
+            <img src="assets/wheelleg-001.jpg" width="398" height="299" alt="Side view of T-DT’s wheel-legged robot with its legs extended" loading="lazy" decoding="async">
+          </div>
+          <div class="project-text">
+            <h3 id="wheel-heading">Embedded MPC for wheel-legged robots</h3>
+            <p>I developed balance controllers and leg-length-dependent dynamics models for T-DT. An ADMM solver runs on the STM32H7 in the 2026 serial-leg hero robot. The open-source release includes the MPC and collision-detection modules.</p>
+            <div class="links">
+              <a href="https://github.com/dexori/TinyMPC_WheelLeg">TinyMPC_WheelLeg</a>
+              <a href="assets/tinympc-wheelleg-report.pdf">Technical report (PDF, Chinese)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project-without-media" id="manipulation" aria-labelledby="manipulation-heading">
+          <h3 id="manipulation-heading">Closed-loop manipulation on Unitree G1</h3>
+          <div class="project-text">
+            <p>I combined Qwen2.5-VL for task grounding, Contact-GraspNet for grasp proposals, and G1Pilot for arm control. A PhyAgent supervisor checks execution telemetry and post-action observations to decide when to re-observe or replan after a failed grasp.</p>
+            <div class="links"><a href="assets/cap-dynamic-embodied-tasks.pdf">Code-as-policy presentation (PDF)</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-split" id="publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading">Publications</h2>
+      <article class="publication">
+        <p class="publication-venue"><cite>IEEE Robotics and Automation Letters</cite> · <time datetime="2026">2026</time></p>
+        <h3>Innovative Development of a Circleg Robot With Multi-Modal Locomotion and Autonomous Fall Recovery</h3>
+        <p class="authors">Zhiguo Lu, Wenbo Yang, Chong Liu, Peize Chen, Shuai Yang, Fengwen Tao, Tingrui Zhang, Yu Wang, <strong>Dexuan Zheng</strong>, Yiheng Zhao</p>
+        <div class="links">
+          <a href="https://doi.org/10.1109/LRA.2026.3741794">IEEE article (DOI)</a>
+          <a href="https://dblp.org/rec/journals/ral/LuYLCYTZWZZ26.html">DBLP record</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section section-split" id="awards" aria-labelledby="awards-heading">
+      <h2 id="awards-heading">Honors &amp; awards</h2>
+      <div>
+        <article class="award">
+          <div>
+            <h3>DJI RoboMaster AWARD 2026</h3>
+            <p>Individual technical award · Control</p>
+          </div>
+          <a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1959" hreflang="zh-CN">Official notice<span class="sr-only"> (Chinese)</span></a>
+        </article>
+        <h3 class="team-heading">T-DT RoboMaster team results</h3>
+        <dl class="team-results">
+          <div><dt>2026</dt><dd>National champion and Northern Regional champion</dd></div>
+          <div><dt>2025</dt><dd>Fourth nationally and Regional First Prize</dd></div>
+          <div><dt>2024</dt><dd>Third nationally and Regional First Prize</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-split" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Education &amp; experience</h2>
+      <dl class="experience-list">
+        <div><dt>Northeastern University, China</dt><dd>Undergraduate in Industrial Intelligence</dd></div>
+        <div><dt>T-DT RoboMaster</dt><dd>Embedded software, robot control, and systems integration</dd></div>
+        <div><dt>Tianjin University</dt><dd>Prospective master’s student in Software Engineering, September 2027</dd></div>
+      </dl>
+    </section>
+
+    <section class="section section-split" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <div>
+        <p>Find me on GitHub. For code questions or reproducible experiment reports, use the relevant project’s issue tracker.</p>
+        <div class="links">
+          <a href="https://github.com/dexori">GitHub profile</a>
+          <a href="https://github.com/dexori/real2sim-skill/issues">Real2Sim Debug issues</a>
+          <a href="https://github.com/dexori/TinyMPC_WheelLeg/issues">TinyMPC issues</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
+    <div class="shell footer-inner">
       <p>© <span id="year">2026</span> Dexuan Zheng</p>
       <a href="#about">Back to top</a>
     </div>

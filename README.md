@@ -1,21 +1,30 @@
 # Dexuan Zheng
 
-Personal robotics portfolio for [dexori](https://github.com/dexori). The site features Real2Sim Debug, embedded MPC for wheel-legged robots, closed-loop manipulation on Unitree G1, and the RoboMaster Control award.
+Personal research site for [dexori](https://github.com/dexori), focused on robotics, Real2Sim, and embedded control. [Live site](https://dexori.github.io/)
 
-[Live site](https://dexori.github.io/)
+## Design
 
-## Preview
+| Direction | Strength | Decision |
+|---|---|---|
+| Robot footage as the opening | Puts physical behavior in view immediately | Reserved for verified, publishable footage. Use the existing hardware photographs at native scale. |
+| Technical dashboard | Makes measurements and controls easy to scan | Use its compact readout and theme control in the opening. |
+| Research portfolio | Connects projects to evidence, code, papers, and their sources | Organizes the site from research interests and selected projects through publications, honors, and background. |
 
-Run the following from the repository root and open http://127.0.0.1:8080/.
+Inter is self-hosted. The light and dark color palettes share the same typography and layout. The page follows the system theme until the visitor sets a preference. Navigation, links, and the system theme also work with JavaScript disabled.
+
+## Preview and publish
+
+Run from the repository root and open http://127.0.0.1:8080/.
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-The site uses static HTML and CSS with a small JavaScript footer enhancement. The `main` branch is published to GitHub Pages from the repository root. Commit updates to a page and its referenced assets together.
+GitHub Pages publishes the repository root from `main`. No build or third-party runtime dependency is required.
 
-## Sources and assets
+## Evidence
 
-- The grasp-timing plot uses the public synthetic trace from [Real2Sim Debug](https://github.com/dexori/real2sim-skill/blob/main/examples/grasp.csv).
-- The 2026 Control award links to the [official recipient notice](https://www.robomaster.com/zh-CN/resource/pages/announcement/1959). The team’s competition results have a separate listing.
-- `assets/` contains robot photographs, reports, the figure, and locally hosted fonts. The SIL Open Font License notices are in `assets/fonts/`.
+- The grasp-timing plots use the [synthetic Real2Sim Debug trace](https://github.com/dexori/real2sim-skill/blob/main/examples/grasp.csv).
+- The Circleg paper and author order are recorded by [DBLP](https://dblp.org/rec/journals/ral/LuYLCYTZWZZ26.html) and [IEEE](https://doi.org/10.1109/LRA.2026.3741794).
+- The personal Control award cites the [official DJI RoboMaster recipient notice](https://www.robomaster.com/zh-CN/resource/pages/announcement/1959). Team results appear separately.
+- Original project photos, plots, and reports remain in `assets/`. The font licenses are in `assets/fonts/`.
