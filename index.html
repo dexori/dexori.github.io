@@ -4,15 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Dexuan Zheng is an undergraduate at Northeastern University, China. His work covers wheel-legged robots, embedded control, reinforcement learning, and vision-language-action models.">
+  <meta name="theme-color" content="#f7f9f8">
+  <meta name="description" content="Dexuan Zheng is an undergraduate at Northeastern University, China. His work covers Real2Sim, vision-language-action policies, and wheel-legged robot control.">
   <meta property="og:title" content="Dexuan Zheng">
-  <meta property="og:description" content="Robotics projects and research interests in control, reinforcement learning, and vision-language-action models.">
+  <meta property="og:description" content="Real2Sim, robot manipulation, and embedded control. Home of Real2Sim Debug and TinyMPC_WheelLeg.">
   <meta property="og:type" content="website">
-  <title>Dexuan Zheng</title>
+  <meta property="og:url" content="https://dexori.github.io/">
+  <meta property="og:image" content="https://dexori.github.io/assets/wheelleg-000.jpg">
+  <meta property="og:image:alt" content="T-DT wheel-legged hero robot on the workshop floor">
+  <link rel="canonical" href="https://dexori.github.io/">
+  <title>Dexuan Zheng | Robotics and Real2Sim</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172338'/%3E%3Ctext x='9' y='43' font-family='Arial,sans-serif' font-size='31' font-weight='700' letter-spacing='-3' fill='%23fff'%3Edx%3C/text%3E%3Ccircle cx='53' cy='44' r='3' fill='%23799cff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="script.js?v=2" defer></script>
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,31 +28,59 @@
       <nav id="navigation" aria-label="Main navigation">
         <a href="#about" aria-current="location">About</a>
         <a href="#projects">Projects</a>
+        <a href="#awards">Honors</a>
         <a href="#publications">Publications</a>
         <a href="#experience">Background</a>
-        <a href="#interests">Interests</a>
       </nav>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section id="about" class="intro section-anchor" aria-labelledby="name">
-        <div class="intro-text">
-          <h1 id="name">Dexuan Zheng</h1>
-          <p>I’m an undergraduate student in Industrial Intelligence at <strong>Northeastern University, China</strong>, and a member of the T-DT RoboMaster team.</p>
-          <p>Since 2023, I have worked on the embedded software and control systems of our infantry and wheel-legged robots. My work includes dynamics modeling, balance control, and deploying model predictive control (MPC) on STM32H7.</p>
-          <p>I also train locomotion policies in simulation and work on robot manipulation and vision-language-action (VLA) models. Recently, I have been studying how SmolVLA responds to changes in instruction wording, developing multi-granularity desktop grasping with G1Pilot, multi-grasp networks, and Qwen2.5-VL (from picking bananas to desk organization), and closing the task execution loop with PhyAgent and G1Pilot.</p>
-          <p class="profile-links"><a href="https://github.com/dexori" target="_blank" rel="noopener noreferrer">GitHub: dexori</a></p>
-          <nav class="repository-links" aria-label="Project repositories">
-            <span>Project repositories:</span>
-            <a href="https://github.com/dexori/TinyMPC_WheelLeg" target="_blank" rel="noopener noreferrer">Wheel-legged MPC</a>
-            <a href="https://github.com/dexori/PhyAgentG1" target="_blank" rel="noopener noreferrer">PhyAgentG1</a>
-            <a href="https://github.com/dexori/cap-x" target="_blank" rel="noopener noreferrer">CaP-X experiments</a>
-          </nav>
+        <div class="intro-grid">
+          <div class="intro-text">
+            <h1 id="name">Dexuan Zheng</h1>
+            <p class="intro-lead">Robot manipulation, Real2Sim, and embedded control.</p>
+            <p>I’m an undergraduate in Industrial Intelligence at Northeastern University, China. At T-DT RoboMaster, I worked on dynamics modeling, balance control, and model predictive control on STM32H7. My recent work uses paired real and simulated runs to diagnose where robot manipulation policies diverge.</p>
+            <div class="profile-links">
+              <a class="primary-link" href="#real2sim">Explore Real2Sim Debug</a>
+              <a href="https://github.com/dexori">GitHub</a>
+            </div>
+          </div>
+          <img class="intro-photo" src="assets/wheelleg-000.jpg" width="398" height="299" fetchpriority="high" alt="The T-DT wheel-legged hero robot standing with its legs extended on the workshop floor">
+          <div class="honor-preview">
+            <div>
+              <p class="honor-name">DJI RoboMaster AWARD 2026</p>
+              <p class="honor-kind">Technical award · Control</p>
+            </div>
+            <a href="#awards">View honors</a>
+          </div>
         </div>
       </section>
 
       <section id="projects" class="section section-anchor" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Projects</h2>
+
+        <article class="project project-feature" id="real2sim" aria-labelledby="real2sim-heading">
+          <div class="project-feature-copy">
+            <header class="project-heading">
+              <h3 id="real2sim-heading" translate="no">Real2Sim Debug</h3>
+              <time class="date" datetime="2026-12">Dec. 2026</time>
+            </header>
+            <p>Where does a grasp that succeeds in simulation first diverge on real hardware? I built a Codex skill and seven standalone Python checks to audit scene alignment, replay timing, demonstration quality, and VLA evaluations.</p>
+            <nav class="project-links" aria-label="Real2Sim Debug resources">
+              <a href="https://github.com/dexori/real2sim-skill">Source &amp; examples</a>
+              <a href="https://github.com/dexori/real2sim-skill/releases/latest/download/real2sim-debug.zip">Download the skill</a>
+            </nav>
+            <details>
+              <summary>From scene reconstruction to policy evaluation</summary>
+              <div class="detail-content">
+                <p>I use 3D Gaussian Splatting for scene appearance and separate collision geometry for contact. With paired real and simulated trajectories, I check calibration, motion residuals, and grasp milestones before collecting demonstrations. For VLA evaluation, I match initial layouts and seeds and inspect the individual gains and regressions.</p>
+                <p>The synthetic grasp example shows why close timing matters. The first frame of a sustained close request measures 32 mm above the target. By the time the third request confirms it, the pad has reached 16 mm. Mixing the two readings changes the quality decision.</p>
+              </div>
+            </details>
+          </div>
+          <img class="project-figure" src="assets/grasp-timing.webp" width="800" height="424" alt="Synthetic grasp trace with a 25 mm quality limit. A sustained close request starts at frame 3 at 32 mm. The third consecutive request confirms it at frame 5 at 16 mm." loading="lazy" decoding="async">
+        </article>
 
         <article class="project">
           <header class="project-heading"><h3>Wheel-legged robots and embedded MPC</h3><p class="date">2023–present</p></header>
@@ -55,10 +89,9 @@
             <a href="assets/tinympc-wheelleg-report.pdf" target="_blank" rel="noopener noreferrer">Technical report (PDF, Chinese)</a>
           </nav>
           <p>I have worked on the control and embedded software of T-DT’s omnidirectional infantry, serial-leg infantry, and serial-leg hero robots. For the wheel-legged platforms, I developed balance controllers and leg-length-dependent models, and implemented an ADMM-based MPC solver on STM32H7, following TinyMPC.</p>
-          <div class="robot-gallery" aria-label="T-DT wheel-legged hero robot">
-            <figure><img src="assets/wheelleg-000.jpg" width="398" height="299" alt="Front view of the T-DT wheel-legged hero robot with its legs extended" loading="lazy"><figcaption>Extended legs, front view</figcaption></figure>
-            <figure><img src="assets/wheelleg-001.jpg" width="398" height="299" alt="Side view of the T-DT wheel-legged hero robot with its legs extended" loading="lazy"><figcaption>Extended legs, side view</figcaption></figure>
-            <figure><img src="assets/wheelleg-002.jpg" width="398" height="299" alt="T-DT wheel-legged hero robot in its lowered configuration" loading="lazy"><figcaption>Lowered configuration</figcaption></figure>
+          <div class="robot-gallery" aria-label="T-DT wheel-legged hero robot configurations">
+            <img src="assets/wheelleg-001.jpg" width="398" height="299" alt="Side view of the T-DT wheel-legged hero robot with its legs extended" loading="lazy" decoding="async">
+            <img src="assets/wheelleg-002.jpg" width="398" height="299" alt="Front view of the T-DT wheel-legged hero robot in its lowered configuration" loading="lazy" decoding="async">
           </div>
           <details>
             <summary>Implementation notes</summary>
@@ -83,10 +116,6 @@
 
         <article class="project">
           <header class="project-heading"><h3>Multi-granularity desktop grasping with G1Pilot and Qwen2.5-VL</h3><p class="date">Oct. 2026–present</p></header>
-          <nav class="project-links" aria-label="Desktop grasping resources">
-            <a href="https://github.com/dexori/PhyAgentG1" target="_blank" rel="noopener noreferrer">GitHub: PhyAgentG1</a>
-            <a href="https://github.com/dexori/cap-x" target="_blank" rel="noopener noreferrer">CaP-X framework</a>
-          </nav>
           <p>I developed a hierarchical desktop manipulation framework for the Unitree G1 humanoid robot, coupling G1Pilot upper-body arm control with 6-DoF multi-grasp proposal networks and Qwen2.5-VL. The architecture bridges semantic task reasoning with millimeter-level physical execution, enabling autonomous operation across a spectrum of task granularities—from grasping delicate, irregularly curved objects like bananas to executing long-horizon, multi-step desktop reorganization and tidying.</p>
           <p>High-level semantic guidance is powered by Qwen2.5-VL, which performs zero-shot open-vocabulary visual grounding, bounding box regression, and spatial relationship reasoning. For physical interaction, RGB-D point cloud observations are fed into Contact-GraspNet to synthesize dense 6-DoF candidate grasp poses $(R, t) \in SE(3)$. These candidates are evaluated against surface normals, antipodal friction cones, and kinematic feasibility before G1Pilot plans collision-free arm trajectories to complete the grasp.</p>
           <details>
@@ -102,11 +131,11 @@
         <article class="project">
           <header class="project-heading"><h3>Reinforcement learning for serial-leg locomotion</h3><p class="date">Mar. 2026–present</p></header>
           <p>I have completed simulation-based locomotion training in Isaac Lab with rsl_rl. The policy uses PPO, an LSTM, and proprioceptive observations for velocity tracking and balance.</p>
-          <p class="project-status"><strong>Current scope: simulation training only.</strong> The policy has not been deployed or evaluated on a physical robot.</p>
+          <p class="project-status"><strong>Evaluation to date covers simulation training.</strong></p>
           <details>
             <summary>Simulation training</summary>
             <div class="detail-content">
-              <p>My work covers observation and reward design, policy structure, and training in simulation. I inspect simulated rollouts to study balance and velocity-following behavior. Sim-to-real transfer remains a future direction, not a completed result of this project.</p>
+              <p>My work covers observation and reward design, policy structure, and training in simulation. I inspect simulated rollouts to study balance and velocity-following behavior. Sim-to-real transfer is a future direction for this project.</p>
             </div>
           </details>
         </article>
@@ -114,8 +143,6 @@
         <article class="project">
           <header class="project-heading"><h3>Closed-loop task feedback with PhyAgent and G1Pilot</h3><p class="date">Oct. 2026–present</p></header>
           <nav class="project-links" aria-label="PhyAgent and G1Pilot resources">
-            <a href="https://github.com/dexori/PhyAgentG1" target="_blank" rel="noopener noreferrer">GitHub: PhyAgentG1</a>
-            <a href="https://github.com/dexori/cap-x" target="_blank" rel="noopener noreferrer">CaP-X framework</a>
             <a href="assets/cap-dynamic-embodied-tasks.pdf" target="_blank" rel="noopener noreferrer" title="Advantages of CaP in Dynamic Embodied Tasks">Presentation (PDF)</a>
           </nav>
           <p>I built an autonomous closed-loop task execution system for the Unitree G1 humanoid robot by coupling the PhyAgent (PhyAgentOS) physical agent framework with G1Pilot. Moving beyond traditional open-loop code-as-policy generation, the architecture establishes a continuous perception-action-telemetry feedback loop that verifies physical execution states in real time, handles physical execution failures, and triggers adaptive replanning.</p>
@@ -129,6 +156,25 @@
             </div>
           </details>
         </article>
+      </section>
+
+      <section id="awards" class="section section-anchor" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Honors</h2>
+        <article class="individual-award">
+          <div>
+            <h3>DJI RoboMaster AWARD 2026</h3>
+            <p>Technical award, Control category · Individual recognition</p>
+          </div>
+          <a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1959" hreflang="zh-CN">Official announcement<span class="sr-only"> (Chinese)</span></a>
+        </article>
+        <div class="team-results">
+          <h3>T-DT RoboMaster team results</h3>
+          <ul class="awards" role="list">
+            <li><time class="award-year" datetime="2026">2026</time><span>National champion and Northern Regional champion</span></li>
+            <li><time class="award-year" datetime="2025">2025</time><span>Fourth nationally and Regional First Prize</span></li>
+            <li><time class="award-year" datetime="2024">2024</time><span>Third nationally and Regional First Prize</span></li>
+          </ul>
+        </div>
       </section>
 
       <section id="publications" class="section section-anchor" aria-labelledby="publications-heading">
@@ -148,12 +194,6 @@
         <div class="background-entry">
           <div class="entry-heading"><h3>T-DT RoboMaster team</h3><p class="date">Sept. 2023–present</p></div>
           <p>Core member working on embedded software, robot control, and system integration.</p>
-          <p class="awards-label">Team results in the RoboMaster University Championship:</p>
-          <ul class="awards">
-            <li><span class="award-year">2026</span><span>National champion; Northern Regional champion.</span></li>
-            <li><span class="award-year">2025</span><span>Fourth place nationally; Regional First Prize.</span></li>
-            <li><span class="award-year">2024</span><span>Third place nationally; Regional First Prize.</span></li>
-          </ul>
         </div>
         <div class="background-entry">
           <div class="entry-heading"><h3>Tianjin University</h3><p class="date">Planned: Sept. 2027</p></div>
@@ -163,7 +203,7 @@
 
       <section id="interests" class="section section-anchor" aria-labelledby="interests-heading">
         <h2 id="interests-heading">Research interests</h2>
-        <p>I plan to continue working on VLA models and reinforcement learning alongside robot control. I am particularly interested in language robustness, sim-to-real transfer, and how learned policies can work with dynamics models and feedback controllers.</p>
+        <p>I am interested in language robustness, sim-to-real transfer, and how learned policies can work with dynamics models and feedback controllers.</p>
         <p class="tools">I mainly use C/C++, Python, MATLAB, STM32/Keil, Isaac Lab, MuJoCo, ROS 2, and LeRobot.</p>
       </section>
     </main>

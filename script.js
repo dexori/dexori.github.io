@@ -1,30 +1,30 @@
 (() => {
-  const links = [...document.querySelectorAll('#navigation a')];
-  const sections = [...document.querySelectorAll('.section-anchor')];
-  let scheduled = false;
+  const links = Array.from(document.querySelectorAll('#navigation a'));
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  let pending = false;
 
   function updateNavigation() {
-    let current = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= 48) current = section;
-    }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
-      current = sections[sections.length - 1];
-    }
-    for (const link of links) {
-      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    let activeIndex = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top <= offset + 2) activeIndex = index;
+    });
+    links.forEach((link, index) => {
+      if (index === activeIndex) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
-    }
-    scheduled = false;
+    });
+    pending = false;
   }
 
-  window.addEventListener('scroll', () => {
-    if (!scheduled) {
-      scheduled = true;
-      window.requestAnimationFrame(updateNavigation);
-    }
-  }, { passive: true });
-  window.addEventListener('resize', updateNavigation);
+  function scheduleUpdate() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(updateNavigation);
+  }
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('pageshow', scheduleUpdate);
   updateNavigation();
-  document.querySelector('#year').textContent = new Date().getFullYear();
+  document.getElementById('year').textContent = new Date().getFullYear();
 })();

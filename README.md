@@ -1,6 +1,6 @@
 # Dexuan Zheng — personal website
 
-An English-language personal homepage for [dexori](https://github.com/dexori), covering robotics projects, embodied-AI experiments, education, and research interests.
+An English-language personal homepage for [dexori](https://github.com/dexori), covering Real2Sim, robotics projects, honors, education, and research interests.
 
 Plain HTML, CSS, and JavaScript. No dependencies or build step.
 
@@ -29,7 +29,7 @@ README.md
 assets/
 ```
 
-If the old version is already at the repository root, replace `index.html`, `style.css`, `script.js`, and `README.md`. Keep the existing robot photographs. If an earlier version uploaded `assets/portrait.jpg`, delete that file from the GitHub repository too; replacing the HTML does not remove previously uploaded assets.
+GitHub Pages publishes the root of the `main` branch. Commit HTML, CSS, JavaScript, and any referenced assets together.
 
 In **Settings → Pages**, select **Deploy from a branch**, the branch containing these files (normally `main`), and **/(root)**. The published URL will be `https://dexori.github.io/`. Check the Pages workflow in Actions if publication fails.
 
@@ -42,7 +42,7 @@ Official instructions: [creating a Pages site](https://docs.github.com/en/pages/
 - `index.html`: biography, project descriptions, background, and interests.
 - `style.css`: layout, typography, and mobile styles.
 - `script.js`: navigation highlighting and footer year. Reading and navigation also work without JavaScript.
-- `assets/`: robot photographs and selected project reports, results, and demo media. No portrait is included.
+- `assets/` contains robot photographs, selected reports, the synthetic grasp-timing figure, and local fonts. The font licenses are in `assets/fonts/`.
 - `.nojekyll`: disables Jekyll processing.
 
 The favicon is embedded in the HTML head. All page resources are local; there are no external fonts, analytics, forms, or tracking scripts.
@@ -59,11 +59,11 @@ The CaP presentation is the supplied 16-page PDF, *Advantages of CaP in Dynamic 
 
 The RL locomotion project currently covers simulation training only. It does not claim physical-robot deployment, real-robot evaluation, a flat-ground fall rate, or an 8 cm step success rate. The owner's latest clarification supersedes any broader claims in the earlier resume.
 
-Project repository links are visible in the introduction. MPC code and report links are directly below the project title rather than inside expandable notes. The PhyAgentG1 and CaP-X GitHub links are `https://github.com/dexori/PhyAgentG1` and `https://github.com/dexori/cap-x`.
+Real2Sim Debug links to the public repository and the current skill download. The grasp-timing figure is adapted from the project’s synthetic example. The DJI RoboMaster AWARD 2026 Control recognition links to the [official recipient notice](https://www.robomaster.com/zh-CN/resource/pages/announcement/1959). T-DT competition results appear in the same Honors section.
 
 ## Local checks
 
-The current version was checked in Chromium at 1440, 1024, 768, 390, and 320px viewport widths. The page, stylesheet, script, images, PDF reports, and MP4 resource URL returned successfully from the local server. Navigation, expandable notes, English-only page text, and the visible simulation-only RL statement were checked. Project resource links remain outside expandable notes. No horizontal overflow or JavaScript runtime errors were observed.
+The current version was checked in Chromium at 1440, 1024, 768, 390, and 320px viewport widths. Checked section navigation, keyboard focus and summaries, image loading, reduced motion, and horizontal overflow. Automated accessibility scans with axe returned no violations at desktop and mobile sizes.
 
 Text enlarged to 200% was checked at 1280, 390, and 320px. Reading, navigation, and expandable notes also work with JavaScript disabled. The three GitHub repository URLs returned HTTP 200 during this check. Successful file responses do not independently validate the experiment results or guarantee media playback in every browser.
 
